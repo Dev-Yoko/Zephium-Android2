@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@import "@fontsource/outfit/latin-400.css";
+@import "@fontsource/outfit/latin-500.css";
+@import "@fontsource/outfit/latin-600.css";
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource/fraunces/latin-500-italic.css";
+
+@theme {
+  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --color-ink: #1c2430;
+  --color-paper: #f3efe6;
+  --color-mist: #e4ddd0;
+  --color-sea: #2a6f8f;
+  --color-foam: #f7f4ee;
+  --color-clay: #a15c32;
+  --radius-phone: 2rem;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-mist);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+.night {
+  --color-ink: #e7eef3;
+  --color-paper: #121a22;
+  --color-mist: #1c2833;
+  --color-sea: #9ecae0;
+  --color-clay: #e2b089;
+}
+
+.sky-day {
+  background:
+    radial-gradient(90% 55% at 78% 12%, #fffdf8 0%, transparent 46%),
+    radial-gradient(120% 70% at 50% 108%, #f0d2ae 0%, transparent 58%),
+    linear-gradient(180deg, #7eafc9 0%, #c5d6e2 46%, #ead4b8 100%);
+}
+
+.sky-night {
+  background:
+    radial-gradient(70% 40% at 72% 16%, #2c4258 0%, transparent 55%),
+    radial-gradient(90% 45% at 40% 110%, #3c2c24 0%, transparent 60%),
+    linear-gradient(180deg, #0c141c 0%, #172430 62%, #241e1a 100%);
+}
+
+.cloud {
+  position: absolute;
+  height: 2.4rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-foam) 55%, transparent);
+  filter: blur(1px);
+  animation: drift 56s linear infinite;
+}
+
+.cloud-b {
+  animation-duration: 78s;
+  animation-direction: reverse;
+  opacity: 0.7;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-foam);
+  opacity: 0.75;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-12%);
+  }
+  to {
+    transform: translateX(18%);
+  }
+}
+
+.sheet-in {
+  animation: rise 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.card-in {
+  animation: cardin 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes cardin {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.press {
+  transition: scale 150ms ease-out;
+}
+.press:active:not(:disabled) {
+  scale: 0.96;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .sheet-in,
+  .card-in {
+    animation: none;
+  }
+  .press:active:not(:disabled) {
+    scale: 1;
+  }
+}
+
+.glass-sky {
+  background: rgb(16 22 28 / 0.38);
+  color: var(--color-foam);
+  border: 1px solid rgb(247 244 238 / 0.28);
+  backdrop-filter: blur(12px);
+}
+
+.still .cloud,
+.still .sheet-in,
+.still .card-in {
+  animation: none;
+}
+
+.cloud-a {
+  top: 18%;
+  left: 0;
+  width: 10rem;
+}
+.cloud-c {
+  top: 28%;
+  left: 28%;
+  width: 14rem;
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 32rem;
+  margin-inline: auto;
+}
+.rail {
+  display: none;
+}
+.phone-bar {
+  display: flex;
+}
+@media (min-width: 64rem) {
+  .stage {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    max-width: none;
+    margin: 0;
+  }
+  .rail {
+    display: flex;
+  }
+  .phone-bar {
+    display: none;
+  }
+}
+
+.star-a { left: 18%; top: 22%; }
+.star-b { left: 64%; top: 16%; }
+.star-c { left: 42%; top: 30%; }
+.star-d { left: 78%; top: 38%; }
+
+

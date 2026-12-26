@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Zephium">
+  <rect width="32" height="32" rx="8" fill="#f3efe6"/>
+  <path fill="#2a6f8f" d="M0 18h32v6a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8v-6z"/>
+  <rect y="16" width="32" height="2.5" fill="#a15c32"/>
+  <circle cx="22.5" cy="8.5" r="3.4" fill="#a15c32"/>
+</svg>
